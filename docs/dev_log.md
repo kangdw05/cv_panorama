@@ -232,6 +232,11 @@ PDF 3절 "a dated log of what failed and what you changed"용 기록입니다.
 - 최종 파노라마 band 기본값을 E6 결과로 50px로 정함(이음매 0.13, 고스팅 0.24). Set 1 고스팅 4.18 → 0.24.
   Set 2는 band가 좁아져 이중상이 줄었지만 표지판 번짐과 펜스가 잘린 이음매로 여전히 깨짐이 보임.
 
+### 보고서 초안 (Word)
+- report/report_draft.docx: 과제 안내문 3장 목차(촬영 설정, 파이프라인, 실험, 분석, 날짜별 기록, AI 사용)대로 results/의 수치와 그림을 채움.
+  초안 12쪽(A4, 본문 10pt) → 해석을 쓰면서 10쪽 이내로 줄여야 함.
+- E3 그림의 범례가 막대와 겹쳐 위로 옮기고 E3만 다시 실행(수치 동일).
+
 ### 다음 할 일 (12-16)
 - 보고서 작성(한국어). README와 GitHub 저장소는 12-15에 완료(https://github.com/kangdw05/cv_panorama).
 - 촬영 → 프레임 추출(프레임 수 확인) → 체크포인트(Set 1 인접 쌍 + E7 every-60) → 예측 작성 → E1b → FINAL 갱신 → 전체 실행.

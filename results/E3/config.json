@@ -1,6 +1,6 @@
 {
   "experiment": "E3",
-  "run_at": "2026-12-15T19:24:36",
+  "run_at": "2026-12-15T20:16:56",
   "command": "main.py --exp E3",
   "config": {
     "set1": "data/set1_frames",
@@ -23,7 +23,7 @@
     "e1b_order": null,
     "e7_dir": null,
     "checkpoints_e7": null,
-    "band": "whole",
+    "band": 50.0,
     "varies": "4-point vs refit x normalize on/off"
   },
   "versions": {

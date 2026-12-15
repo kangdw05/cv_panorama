@@ -108,8 +108,8 @@ def run(args):
     ax.set_xticks(x, [f"{i}-{j}" for i, j in pairs])
     ax.set_xlabel("frame pair")
     ax.set_ylabel("check-point reprojection error (px)")
-    ax.set_title(f"E3: mean over {args.runs} RANSAC runs (bars: ±1 std)")
-    ax.legend(ncols=2, fontsize=8)
+    ax.set_title(f"E3: mean over {args.runs} RANSAC runs (bars: ±1 std)", pad=26)
+    ax.legend(ncols=4, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 0.99), frameon=False)
     w.save_figure(fig, "e3_error_by_pair")
 
     # ── figure 2: check points of the first pair, 4-point vs refit (normalized, run 0) ──
