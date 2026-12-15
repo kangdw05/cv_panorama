@@ -151,7 +151,7 @@ PDF 3절 "a dated log of what failed and what you changed"용 기록입니다.
 ### 최종 파노라마 명령
 - `python main.py --panorama`: Set 1, Set 2를 기본 설정으로 한 번씩 이어 `results/panorama/`에 저장
   (파노라마 원본 해상도 JPG, 프레임 윤곽 그림, 쌍별 인라이어, 단계별 시간, H_to_ref).
-- 명세서 3장 산출물이 "the final panoramas"(복수)라서 두 세트를 모두 만듦. Set 2는 실패가 예상되므로
+- 과제 안내문 3장 산출물이 "the final panoramas"(복수)라서 두 세트를 모두 만듦. Set 2는 실패가 예상되므로
   어느 단계에서 예외가 나도 멈추지 않고 그 단계를 summary.json에 기록. 고스트가 생긴 파노라마도 저장.
 - 블렌딩 band는 `--band`로 지정(기본 whole). 실제 E6 결과를 보고 정할 것.
 - 합성 데이터 시험(코드 검증용): Set 1 캔버스 5636 × 2408, `--band 50`의 ghosting 0.06으로 E6(0.056)과 일치.
@@ -194,7 +194,7 @@ PDF 3절 "a dated log of what failed and what you changed"용 기록입니다.
 
 ### 체크포인트 (E7)
 - `extract_frames.py --every 60`으로 `data/e7/every60` 추출(원본 0~420, 8장). 공통 프레임 중 기준은 180, 마지막은 420.
-- 명세서가 요구하는 "마지막 프레임의 누적 오차"에 필요한 기준 → 마지막 구간 4쌍(180-240-300-360-420)만
+- 과제 안내문이 요구하는 "마지막 프레임의 누적 오차"에 필요한 기준 → 마지막 구간 4쌍(180-240-300-360-420)만
   표시(20점). 앞쪽 3쌍은 보조 지표(drift_first)에만 쓰여 생략 → E7에서 drift_first는 비어 있음.
 - 검사: 손으로 찍은 5점만으로 맞춘 잔차 최대 1.59px, 파이프라인 H와의 차이 최대 3.68px로 모두 정상.
 
