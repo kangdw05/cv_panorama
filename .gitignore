@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+cache/
+# original videos: only the two used (under GitHub's 100 MB file limit) are committed;
+# the other takes stay local
+data/*.mp4
+data/*.mov
+data/*.MOV
+data/*_h264.mp4
+!data/set1-4.MOV
+!data/set2-2.MOV
+
+# course handout (not ours to redistribute)
+docs/*.pdf
+
+# local test images and scratch output (not submitted)
+scratch/
+
+# synthetic TEST data (tools/make_synthetic.py), never reported
+data_synth/
