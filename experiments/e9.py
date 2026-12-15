@@ -14,7 +14,11 @@ stopping the run. Per pair:
     plane 2      RANSAC again on the outliers of plane 1: a second large consensus set means a
                  second plane (typically the near object)
     shift        median image motion of the matches in plane 1 and in plane 2 (parallax)
-Then the panorama is built and the ghosting at each seam compared with Set 1 (whole-overlap band).
+Then the panorama is built. Blending counts as broken when the strongest local ghost of adjacent
+frames (|I1 - gain I2| averaged over a 61 px box, median over seams) is more than twice Set 1's;
+the fraction of the overlap misaligned by more than 30 gray levels and the whole-band ghosting are
+reported with it. (Whole-band ghosting alone grows with the overlap width, which is large in Set 1
+as well, so it is not used for the verdict.)
 
 Outputs (results/E9/): metrics.csv (pair), stages.csv, summary.json, figs/.
 """
@@ -87,15 +91,20 @@ def _canvas_gray(wp, size):
     return g, m
 
 
-def _worst_spot(warped, k, size, gain, win=61):
-    """Canvas point where frames k-1 and k disagree most (|g1 - gain g2| averaged over a win x win
-    box, integral image): the place to look at the parallax ghost."""
+def _misalignment(warped, k, size, gain, win=61, thresh=30.0):
+    """How badly frames k-1 and k disagree where they overlap, after removing the exposure gain:
+        worst_spot   canvas point where |g1 - gain g2|, averaged over a win x win box (integral
+                     image), is largest: the place to look at a parallax ghost
+        worst_mean   that box average (gray levels): the strongest local ghost
+        misaligned   fraction of the overlap with |g1 - gain g2| > thresh gray levels
+    Both do not depend on the blending band or on how wide the overlap is."""
     g1, m1 = _canvas_gray(warped[k - 1], size)
     g2, m2 = _canvas_gray(warped[k], size)
     ov = m1 & m2
     if not ov.any():
-        return seam_centre(warped, k, size)
+        return {"worst_spot": seam_centre(warped, k, size), "worst_mean": float("nan"), "misaligned": float("nan")}
     d = np.where(ov, np.abs(g1 - gain * g2), 0.0)
+
     def box(a):
         ii = np.pad(a, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
         h, w = a.shape
@@ -103,10 +112,12 @@ def _worst_spot(warped, k, size, gain, win=61):
         y0, y1 = np.clip(np.arange(h) - r, 0, h), np.clip(np.arange(h) + r + 1, 0, h)
         x0, x1 = np.clip(np.arange(w) - r, 0, w), np.clip(np.arange(w) + r + 1, 0, w)
         return ii[y1][:, x1] - ii[y0][:, x1] - ii[y1][:, x0] + ii[y0][:, x0]
-    score = box(d) / np.maximum(box(ov.astype(np.float64)), 1.0)
-    score[box(ov.astype(np.float64)) < 0.5 * win * win] = 0         # mostly inside the overlap
+    n = box(ov.astype(np.float64))
+    score = box(d) / np.maximum(n, 1.0)
+    score[n < 0.5 * win * win] = 0                                   # mostly inside the overlap
     y, x = np.unravel_index(np.argmax(score), score.shape)
-    return int(x), int(y)
+    return {"worst_spot": (int(x), int(y)), "worst_mean": float(score[y, x]),
+            "misaligned": float(np.mean(d[ov] > thresh))}
 
 
 def run(args):
@@ -142,26 +153,38 @@ def run(args):
             if label == "set2":
                 stage("panorama", False, f"{type(e).__name__}: {e}")
             continue
+        cv = st["canvas"]
+        size = (cv.width, cv.height)
+        for sm in info:                              # local misalignment per seam (see _misalignment)
+            m = _misalignment(warped, sm["frame"], size, sm["gain"])
+            sm["worst_spot"], sm["worst_mean"], sm["misaligned"] = m["worst_spot"], m["worst_mean"], m["misaligned"]
         seams[label] = info
         if label == "set2":
-            cv = st["canvas"]
             stage("chaining + canvas", not any(f["diverged"] for f in cv.frames),
                   f"canvas {cv.width} x {cv.height}, area stretch "
                   + ", ".join(f"{f['area_stretch']:.2f}" for f in cv.frames))
             w.save_image("figs/e9_panorama_set2.jpg", pano)
             if info:
-                worst = max(info, key=lambda s: s["ghosting"])
-                c = _worst_spot(warped, worst["frame"], (cv.width, cv.height), worst["gain"])
+                worst = max(info, key=lambda sm: sm["worst_mean"])
+                c = worst["worst_spot"]
                 if c is not None:
                     hw, hh = 320, 220
                     x0 = int(np.clip(c[0] - hw, 0, max(cv.width - 2 * hw, 0)))
                     y0 = int(np.clip(c[1] - hh, 0, max(cv.height - 2 * hh, 0)))
                     w.save_image(f"figs/e9_seam_{worst['frame'] - 1}-{worst['frame']}_crop.jpg",
                                  pano[y0:y0 + 2 * hh, x0:x0 + 2 * hw])
-    if "set2" in seams:
-        g1 = np.mean([s["ghosting"] for s in seams.get("set1", [])]) if seams.get("set1") else float("nan")
-        g2 = np.mean([s["ghosting"] for s in seams["set2"]]) if seams["set2"] else float("nan")
-        stage("blending", not (g2 > 2 * g1), f"ghosting (whole band) Set 2 {g2:.2f} vs Set 1 {g1:.2f} gray levels")
+    if seams.get("set2") and seams.get("set1"):
+        # Judged on the local misalignment of adjacent frames, not on the whole-band ghosting: the
+        # latter grows with the overlap width, which is large in Set 1 too (overlap 0.8).
+        med = {k: (float(np.median([sm["worst_mean"] for sm in v])), float(np.median([sm["misaligned"] for sm in v])))
+               for k, v in seams.items()}
+        (w1, a1), (w2, a2) = med["set1"], med["set2"]
+        g1 = np.mean([sm["ghosting"] for sm in seams["set1"]])
+        g2 = np.mean([sm["ghosting"] for sm in seams["set2"]])
+        stage("blending", not (w2 > 2 * w1),
+              f"strongest local ghost (61 px box, median over seams) Set 2 {w2:.1f} vs Set 1 {w1:.1f} gray levels "
+              f"({w2 / w1:.1f}x); overlap misaligned by > 30 gray levels {a2:.1%} vs {a1:.1%}; "
+              f"whole-band ghosting {g2:.2f} vs {g1:.2f}")
     w.save_metrics()
     w.save_csv("stages.csv", stages)
     w.save_json("summary.json", {"stages": stages, "pairs": rows1 + rows2,

@@ -1,0 +1,10 @@
+step,improvement,tried,kept,motivation,total_correct,mean_precision,delta_correct,delta_precision,down 1.5x,down 2x,down 3x,rot 15deg,rot 30deg,rot 90deg
+0,lecture,lecture,True,,699,0.7058524830595624,0,0.0,21,85,3,98,207,285
+1,scale_range,scale_range,True,"lecture scale space spans only 2 octaves (sigma 1.6 to 6.4 px): a feature found at sigma s in the frame appears at s/3 in the 3x copy, below the finest scale searched",2230,0.7119104541225684,1531,0.006057971063005985,55,318,34,285,580,958
+2,subpixel,subpixel,False,"extrema sit on the sample grid of their octave: position error up to 0.5 * 2^o px, beyond the 2 px tolerance in coarse octaves",1971,0.7274173459141676,-259,0.015506891791599253,50,271,19,274,534,823
+3,edge_filter,edge_filter,False,"DoG also responds along edges, where the position along the edge is poorly defined",1905,0.7350613043652167,-325,0.02315085024264829,48,257,30,271,488,811
+4,orient_interp,orient_interp,True,36 bins of 10 deg without interpolation: the dominant orientation is quantised and jumps between bins under rotation,2407,0.7255803890654864,177,0.013669934942918016,62,288,35,446,618,958
+5,multi_orient,multi_orient,True,"points with two similar gradient directions get one orientation, which can flip between the frame and its rotated copy",2650,0.7270064600108109,243,0.0014260709453245424,73,331,39,532,717,958
+6,desc_interp,desc_interp,True,"fixed 16x16 window at the octave's pixel size ignores the scale within an octave, and hard binning makes the descriptor jump with sub-pixel shifts and small rotations",3631,0.8714452782730445,981,0.1444388182622336,528,378,215,781,776,953
+7,norm_clip,norm_clip,False,"a few large gradients (strong edges, lighting) dominate the unit-length vector",3629,0.8773237350156954,-2,0.005878456742650862,535,377,214,781,769,953
+8,norm_root,norm_root,True,"Euclidean distance between histograms is dominated by the largest bins (Hellinger kernel instead, Arandjelovic & Zisserman 2012)",3715,0.9014124748777844,84,0.0299671966047399,565,386,220,794,797,953

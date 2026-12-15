@@ -1,0 +1,5 @@
+stage,ok,detail
+matching,True,"7/7 pairs with >= 4 matches, median 649 matches"
+homography,True,inlier ratio Set 2 0.67 vs Set 1 0.84; second plane holds 16% of the matches on average
+chaining + canvas,True,"canvas 1741 x 852, area stretch 1.03, 1.01, 1.00, 1.00, 0.99, 0.99, 1.00, 1.01"
+blending,False,"strongest local ghost (61 px box, median over seams) Set 2 110.3 vs Set 1 30.0 gray levels (3.7x); overlap misaligned by > 30 gray levels 10.3% vs 3.9%; whole-band ghosting 7.93 vs 4.18"

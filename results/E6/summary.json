@@ -1,0 +1,81 @@
+{
+  "canvas": [
+    4914,
+    1925
+  ],
+  "reference": 2,
+  "pairs": [
+    {
+      "pair": "0-1",
+      "n_matches": 417,
+      "n_inliers": 363,
+      "inlier_ratio": 0.8705035971223022
+    },
+    {
+      "pair": "1-2",
+      "n_matches": 587,
+      "n_inliers": 520,
+      "inlier_ratio": 0.8858603066439523
+    },
+    {
+      "pair": "2-3",
+      "n_matches": 702,
+      "n_inliers": 534,
+      "inlier_ratio": 0.7606837606837606
+    },
+    {
+      "pair": "3-4",
+      "n_matches": 694,
+      "n_inliers": 601,
+      "inlier_ratio": 0.8659942363112392
+    },
+    {
+      "pair": "4-5",
+      "n_matches": 851,
+      "n_inliers": 685,
+      "inlier_ratio": 0.8049353701527615
+    }
+  ],
+  "table": [
+    {
+      "band": "0 px",
+      "n_seams": 5,
+      "seam_jump_mean": 3.0808284986460928,
+      "ghosting_mean": 0.0,
+      "band_used_median": 0.0,
+      "overlap_width_median": 1117.0
+    },
+    {
+      "band": "10 px",
+      "n_seams": 5,
+      "seam_jump_mean": 0.637223525177584,
+      "ghosting_mean": 0.04367292123667192,
+      "band_used_median": 10.0,
+      "overlap_width_median": 1117.0
+    },
+    {
+      "band": "50 px",
+      "n_seams": 5,
+      "seam_jump_mean": 0.12975275961451999,
+      "ghosting_mean": 0.24362307693875632,
+      "band_used_median": 50.0,
+      "overlap_width_median": 1117.0
+    },
+    {
+      "band": "200 px",
+      "n_seams": 5,
+      "seam_jump_mean": 0.035809080948878344,
+      "ghosting_mean": 0.8712436778934235,
+      "band_used_median": 200.0,
+      "overlap_width_median": 1117.0
+    },
+    {
+      "band": "whole",
+      "n_seams": 5,
+      "seam_jump_mean": 0.01164661825963839,
+      "ghosting_mean": 4.175472135257766,
+      "band_used_median": 1117.0,
+      "overlap_width_median": 1117.0
+    }
+  ]
+}

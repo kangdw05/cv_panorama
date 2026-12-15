@@ -1,0 +1,3 @@
+reference,ref_index,canvas_full_w,canvas_full_h,canvas_full_mp,canvas_rendered_w,canvas_rendered_h,capped,stretch_first_frame,stretch_last_frame,stretch_max,n_diverged
+first,0,inf,inf,inf,6228,4014,True,1.0,inf,inf,1
+middle,2,4912.522450197924,1922.7852033280556,9.445725478257453,4914,1925,False,1.736904084281274,4.047738722212581,4.047738722212581,0

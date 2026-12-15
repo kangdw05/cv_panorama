@@ -51,8 +51,8 @@ def parse_args(argv=None):
                    help="common threshold used to recount inliers when comparing different tau (E4)")
     d.add_argument("--reference", default="middle", help="reference frame: first | middle | index (E8 varies it)")
 
-    d.add_argument("--band", type=_band, default="whole",
-                   help='blending band in px, or "whole" for the whole overlap (E6 varies it; used by --panorama)')
+    d.add_argument("--band", type=_band, default=50.0,
+                   help='blending band in px, or "whole" for the whole overlap, used by --panorama (default 50: chosen from E6)')
 
     f = p.add_argument_group("--panorama")
     f.add_argument("--sets", type=lambda s: [int(x) for x in s.split(",")], default=[1, 2],

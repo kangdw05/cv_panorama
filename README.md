@@ -148,13 +148,15 @@ Repeated point pairs (one point described at two orientations) are removed befor
 
 ```
 python main.py --panorama                 # Set 1 and Set 2 -> results/panorama/
-python main.py --panorama --sets 1 --band 50
+python main.py --panorama --sets 1 --band whole
 ```
 
 The whole pipeline once per set with the defaults above: SIFT (`--sift final`), ratio test,
 RANSAC + refit on the inliers with normalized DLT, chaining to the `--reference` frame, inverse
 warping with bilinear interpolation, and linear alpha blending over `--band` (px, or `whole` for
-the whole overlap as in class; default `whole`). Set the band from the E6 result.
+the whole overlap as in class). The default, 50 px, was chosen from E6 on Set 1: seam jump 0.13
+and ghosting 0.24 gray levels, against 3.08 / 0 for a hard seam and 0.01 / 4.18 for the whole
+overlap.
 
 Outputs: `set1_panorama.jpg`, `set2_panorama.jpg` (full resolution; black = no frame),
 `figs/set{1,2}_outlines.png` (frame outlines and indices), `pairs.csv` (matches and inliers per

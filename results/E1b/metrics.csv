@@ -1,0 +1,91 @@
+phase,version,improvement,flags,copy,n_kp_a,n_kp_b,n_matches_raw,n_correct_raw,n_matches,n_correct,precision
+baseline,lecture,,lecture,down 1.5x,361,225,39,21,39,21,0.5384615384615384
+baseline,lecture,,lecture,down 2x,361,151,99,85,99,85,0.8585858585858586
+baseline,lecture,,lecture,down 3x,361,99,30,3,30,3,0.1
+baseline,lecture,,lecture,rot 15deg,361,530,122,98,122,98,0.8032786885245902
+baseline,lecture,,lecture,rot 30deg,361,481,219,207,219,207,0.9452054794520548
+baseline,lecture,,lecture,rot 90deg,361,334,288,285,288,285,0.9895833333333334
+step,+scale_range,scale_range,scale_range,down 1.5x,1304,693,113,55,113,55,0.48672566371681414
+step,+scale_range,scale_range,scale_range,down 2x,1304,450,379,318,379,318,0.8390501319261213
+step,+scale_range,scale_range,scale_range,down 3x,1304,285,112,34,112,34,0.30357142857142855
+step,+scale_range,scale_range,scale_range,rot 15deg,1304,1504,353,285,353,285,0.8073654390934845
+step,+scale_range,scale_range,scale_range,rot 30deg,1304,1419,679,580,679,580,0.8541973490427098
+step,+scale_range,scale_range,scale_range,rot 90deg,1304,1039,977,958,977,958,0.9805527123848515
+step,+subpixel,subpixel,scale_range+subpixel,down 1.5x,1148,601,100,50,98,50,0.5102040816326531
+step,+subpixel,subpixel,scale_range+subpixel,down 2x,1148,382,319,272,318,271,0.8522012578616353
+step,+subpixel,subpixel,scale_range+subpixel,down 3x,1148,234,82,19,81,19,0.2345679012345679
+step,+subpixel,subpixel,scale_range+subpixel,rot 15deg,1148,1165,324,274,323,274,0.848297213622291
+step,+subpixel,subpixel,scale_range+subpixel,rot 30deg,1148,1159,578,543,567,534,0.9417989417989417
+step,+subpixel,subpixel,scale_range+subpixel,rot 90deg,1148,905,842,823,842,823,0.9774346793349169
+step,+edge_filter,edge_filter,scale_range+edge_filter,down 1.5x,1090,569,92,48,92,48,0.5217391304347826
+step,+edge_filter,edge_filter,scale_range+edge_filter,down 2x,1090,365,302,257,302,257,0.8509933774834437
+step,+edge_filter,edge_filter,scale_range+edge_filter,down 3x,1090,225,87,30,87,30,0.3448275862068966
+step,+edge_filter,edge_filter,scale_range+edge_filter,rot 15deg,1090,1004,326,271,326,271,0.8312883435582822
+step,+edge_filter,edge_filter,scale_range+edge_filter,rot 30deg,1090,942,554,488,554,488,0.8808664259927798
+step,+edge_filter,edge_filter,scale_range+edge_filter,rot 90deg,1090,832,827,811,827,811,0.9806529625151149
+step,+orient_interp,orient_interp,scale_range+orient_interp,down 1.5x,1304,693,128,62,128,62,0.484375
+step,+orient_interp,orient_interp,scale_range+orient_interp,down 2x,1304,450,349,288,349,288,0.8252148997134671
+step,+orient_interp,orient_interp,scale_range+orient_interp,down 3x,1304,285,114,35,114,35,0.30701754385964913
+step,+orient_interp,orient_interp,scale_range+orient_interp,rot 15deg,1304,1504,509,446,509,446,0.8762278978388998
+step,+orient_interp,orient_interp,scale_range+orient_interp,rot 30deg,1304,1419,703,618,703,618,0.8790896159317212
+step,+orient_interp,orient_interp,scale_range+orient_interp,rot 90deg,1304,1039,976,958,976,958,0.9815573770491803
+step,+multi_orient,multi_orient,scale_range+orient_interp+multi_orient,down 1.5x,1699,908,158,77,154,73,0.474025974025974
+step,+multi_orient,multi_orient,scale_range+orient_interp+multi_orient,down 2x,1699,585,445,373,400,331,0.8275
+step,+multi_orient,multi_orient,scale_range+orient_interp+multi_orient,down 3x,1699,365,128,41,124,39,0.31451612903225806
+step,+multi_orient,multi_orient,scale_range+orient_interp+multi_orient,rot 15deg,1699,1874,686,611,605,532,0.8793388429752066
+step,+multi_orient,multi_orient,scale_range+orient_interp+multi_orient,rot 30deg,1699,1792,929,830,811,717,0.8840937114673243
+step,+multi_orient,multi_orient,scale_range+orient_interp+multi_orient,rot 90deg,1699,1324,1255,1236,975,958,0.9825641025641025
+step,+desc_interp,desc_interp,scale_range+orient_interp+multi_orient+desc_interp,down 1.5x,1699,908,678,589,612,528,0.8627450980392157
+step,+desc_interp,desc_interp,scale_range+orient_interp+multi_orient+desc_interp,down 2x,1699,585,489,432,432,378,0.875
+step,+desc_interp,desc_interp,scale_range+orient_interp+multi_orient+desc_interp,down 3x,1699,365,329,245,295,215,0.7288135593220338
+step,+desc_interp,desc_interp,scale_range+orient_interp+multi_orient+desc_interp,rot 15deg,1699,1874,1019,909,883,781,0.8844847112117781
+step,+desc_interp,desc_interp,scale_range+orient_interp+multi_orient+desc_interp,rot 30deg,1699,1792,1006,914,863,776,0.899188876013905
+step,+desc_interp,desc_interp,scale_range+orient_interp+multi_orient+desc_interp,rot 90deg,1699,1324,1252,1231,974,953,0.9784394250513347
+step,+norm_clip,norm_clip,scale_range+orient_interp+multi_orient+desc_interp+norm_clip,down 1.5x,1699,908,682,595,618,535,0.8656957928802589
+step,+norm_clip,norm_clip,scale_range+orient_interp+multi_orient+desc_interp+norm_clip,down 2x,1699,585,490,432,431,377,0.8747099767981439
+step,+norm_clip,norm_clip,scale_range+orient_interp+multi_orient+desc_interp+norm_clip,down 3x,1699,365,317,245,283,214,0.7561837455830389
+step,+norm_clip,norm_clip,scale_range+orient_interp+multi_orient+desc_interp+norm_clip,rot 15deg,1699,1874,1012,909,876,781,0.8915525114155252
+step,+norm_clip,norm_clip,scale_range+orient_interp+multi_orient+desc_interp+norm_clip,rot 30deg,1699,1792,1006,909,856,769,0.8983644859813084
+step,+norm_clip,norm_clip,scale_range+orient_interp+multi_orient+desc_interp+norm_clip,rot 90deg,1699,1324,1253,1231,975,953,0.9774358974358974
+step,+norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp+norm_root,down 1.5x,1699,908,724,631,653,565,0.8652373660030628
+step,+norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp+norm_root,down 2x,1699,585,486,444,425,386,0.908235294117647
+step,+norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp+norm_root,down 3x,1699,365,300,251,266,220,0.8270676691729323
+step,+norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp+norm_root,rot 15deg,1699,1874,1022,930,879,794,0.9032992036405005
+step,+norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp+norm_root,rot 30deg,1699,1792,1030,946,872,797,0.9139908256880734
+step,+norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp+norm_root,rot 90deg,1699,1324,1240,1231,962,953,0.9906444906444907
+final,final,,scale_range+orient_interp+multi_orient+desc_interp+norm_root,down 1.5x,1699,908,724,631,653,565,0.8652373660030628
+final,final,,scale_range+orient_interp+multi_orient+desc_interp+norm_root,down 2x,1699,585,486,444,425,386,0.908235294117647
+final,final,,scale_range+orient_interp+multi_orient+desc_interp+norm_root,down 3x,1699,365,300,251,266,220,0.8270676691729323
+final,final,,scale_range+orient_interp+multi_orient+desc_interp+norm_root,rot 15deg,1699,1874,1022,930,879,794,0.9032992036405005
+final,final,,scale_range+orient_interp+multi_orient+desc_interp+norm_root,rot 30deg,1699,1792,1030,946,872,797,0.9139908256880734
+final,final,,scale_range+orient_interp+multi_orient+desc_interp+norm_root,rot 90deg,1699,1324,1240,1231,962,953,0.9906444906444907
+leave_one_out,final - scale_range,scale_range,orient_interp+multi_orient+desc_interp+norm_root,down 1.5x,471,298,207,184,186,165,0.8870967741935484
+leave_one_out,final - scale_range,scale_range,orient_interp+multi_orient+desc_interp+norm_root,down 2x,471,189,126,113,109,97,0.8899082568807339
+leave_one_out,final - scale_range,scale_range,orient_interp+multi_orient+desc_interp+norm_root,down 3x,471,120,44,29,40,25,0.625
+leave_one_out,final - scale_range,scale_range,orient_interp+multi_orient+desc_interp+norm_root,rot 15deg,471,640,329,303,283,263,0.9293286219081273
+leave_one_out,final - scale_range,scale_range,orient_interp+multi_orient+desc_interp+norm_root,rot 30deg,471,587,326,310,281,268,0.9537366548042705
+leave_one_out,final - scale_range,scale_range,orient_interp+multi_orient+desc_interp+norm_root,rot 90deg,471,404,356,353,287,284,0.9895470383275261
+leave_one_out,final - orient_interp,orient_interp,scale_range+multi_orient+desc_interp+norm_root,down 1.5x,1715,899,653,571,606,526,0.8679867986798679
+leave_one_out,final - orient_interp,orient_interp,scale_range+multi_orient+desc_interp+norm_root,down 2x,1715,564,491,438,433,382,0.8822170900692841
+leave_one_out,final - orient_interp,orient_interp,scale_range+multi_orient+desc_interp+norm_root,down 3x,1715,355,250,211,235,197,0.8382978723404255
+leave_one_out,final - orient_interp,orient_interp,scale_range+multi_orient+desc_interp+norm_root,rot 15deg,1715,1862,959,874,837,757,0.9044205495818399
+leave_one_out,final - orient_interp,orient_interp,scale_range+multi_orient+desc_interp+norm_root,rot 30deg,1715,1816,1001,918,849,774,0.911660777385159
+leave_one_out,final - orient_interp,orient_interp,scale_range+multi_orient+desc_interp+norm_root,rot 90deg,1715,1367,1283,1274,962,954,0.9916839916839917
+leave_one_out,final - multi_orient,multi_orient,scale_range+orient_interp+desc_interp+norm_root,down 1.5x,1304,693,569,487,569,487,0.8558875219683656
+leave_one_out,final - multi_orient,multi_orient,scale_range+orient_interp+desc_interp+norm_root,down 2x,1304,450,369,329,369,329,0.8915989159891599
+leave_one_out,final - multi_orient,multi_orient,scale_range+orient_interp+desc_interp+norm_root,down 3x,1304,285,234,195,234,195,0.8333333333333334
+leave_one_out,final - multi_orient,multi_orient,scale_range+orient_interp+desc_interp+norm_root,rot 15deg,1304,1504,761,684,761,684,0.8988173455978975
+leave_one_out,final - multi_orient,multi_orient,scale_range+orient_interp+desc_interp+norm_root,rot 30deg,1304,1419,758,683,758,683,0.9010554089709762
+leave_one_out,final - multi_orient,multi_orient,scale_range+orient_interp+desc_interp+norm_root,rot 90deg,1304,1039,960,953,960,953,0.9927083333333333
+leave_one_out,final - desc_interp,desc_interp,scale_range+orient_interp+multi_orient+norm_root,down 1.5x,1699,908,165,109,158,102,0.6455696202531646
+leave_one_out,final - desc_interp,desc_interp,scale_range+orient_interp+multi_orient+norm_root,down 2x,1699,585,434,389,385,343,0.8909090909090909
+leave_one_out,final - desc_interp,desc_interp,scale_range+orient_interp+multi_orient+norm_root,down 3x,1699,365,124,57,117,52,0.4444444444444444
+leave_one_out,final - desc_interp,desc_interp,scale_range+orient_interp+multi_orient+norm_root,rot 15deg,1699,1874,760,695,668,605,0.905688622754491
+leave_one_out,final - desc_interp,desc_interp,scale_range+orient_interp+multi_orient+norm_root,rot 30deg,1699,1792,940,850,822,738,0.8978102189781022
+leave_one_out,final - desc_interp,desc_interp,scale_range+orient_interp+multi_orient+norm_root,rot 90deg,1699,1324,1251,1236,972,958,0.98559670781893
+leave_one_out,final - norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp,down 1.5x,1699,908,678,589,612,528,0.8627450980392157
+leave_one_out,final - norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp,down 2x,1699,585,489,432,432,378,0.875
+leave_one_out,final - norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp,down 3x,1699,365,329,245,295,215,0.7288135593220338
+leave_one_out,final - norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp,rot 15deg,1699,1874,1019,909,883,781,0.8844847112117781
+leave_one_out,final - norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp,rot 30deg,1699,1792,1006,914,863,776,0.899188876013905
+leave_one_out,final - norm_root,norm_root,scale_range+orient_interp+multi_orient+desc_interp,rot 90deg,1699,1324,1252,1231,974,953,0.9784394250513347

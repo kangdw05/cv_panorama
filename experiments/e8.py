@@ -88,33 +88,46 @@ def _figures(w, canvases, n):
     ax.legend(fontsize=8, loc="upper center")
     w.save_figure(fig, "e8_area_stretch")
 
-    # 2. frame outlines on each reference plane
-    fig, axes = ps.figure(11, 4.0, ncols=len(REFS))
-    for ax, ref in zip(np.atleast_1d(axes), REFS):
+    # 2. frame outlines on each reference plane; a capped (unbounded) canvas gets a second panel
+    #    zoomed on the rendered crop, where the small frames near the reference can be read
+    panels = []
+    for ref in REFS:
         cv, r = canvases[ref]
-        gone = []
-        for f in cv.frames:
-            if f["corners"] is None:
-                gone.append(f["frame"])
-                continue
-            q = np.array(f["corners"] + [f["corners"][0]])
-            if f["frame"] == r:
+        panels.append((ref, cv, r, False))
+        if cv.capped:
+            panels.append((ref, cv, r, True))
+    fig, axes = ps.figure(5.2 * len(panels), 4.0, ncols=len(panels))
+    for ax, (ref, cv, r, zoom) in zip(np.atleast_1d(axes), panels):
+        x0, y0 = -cv.T[0, 2], -cv.T[1, 2]                     # rendered crop in reference-plane pixels
+        quads = [(f["frame"], np.array(f["corners"] + [f["corners"][0]])) for f in cv.frames if f["corners"]]
+        gone = [f["frame"] for f in cv.frames if f["corners"] is None]
+        xs = np.concatenate([q[:, 0] for _, q in quads])
+        span = (cv.width if zoom else xs.max() - xs.min()) or 1.0
+        for k, q in quads:
+            if k == r:
                 ax.fill(q[:, 0], q[:, 1], color=ps.BLUES(0.15), zorder=1)
             ax.plot(q[:, 0], q[:, 1], color=ps.SERIES[0], linewidth=1.2, zorder=2)
-            c = q[:-1].mean(0)
-            ax.annotate(str(f["frame"]), c, ha="center", va="center", fontsize=9, color=ps.TEXT)
-        if cv.capped:      # the rendered crop, in reference-plane coordinates
-            x0, y0 = -cv.T[0, 2], -cv.T[1, 2]
+            if np.ptp(q[:, 0]) > 0.04 * span:                 # label only frames wide enough to read
+                ax.annotate(str(k), q[:-1].mean(0), ha="center", va="center", fontsize=9, color=ps.TEXT,
+                            annotation_clip=True)
+        if cv.capped:
             ax.plot([x0, x0 + cv.width, x0 + cv.width, x0, x0], [y0, y0, y0 + cv.height, y0 + cv.height, y0],
                     color=ps.SERIES[1], linewidth=1, linestyle=(0, (4, 3)), label="rendered crop (cap)")
-            ax.legend(fontsize=7, loc="center right")
+            if not zoom:
+                ax.legend(fontsize=7, loc="lower left")
+        if zoom:
+            ax.set_xlim(x0, x0 + cv.width)
+            ax.set_ylim(y0, y0 + cv.height)
         ax.set_aspect("equal")
         ax.invert_yaxis()
-        title = f"reference: {ref} (frame {r})"
-        if gone:
-            title += f"\nframes {gone} not drawn: past 90 deg, unbounded"
+        if zoom:
+            title = f"reference: {ref}, zoom on the rendered crop"
+        else:
+            title = f"reference: {ref} (frame {r})"
+            if gone:
+                title += f"\nframes {gone} not drawn: past 90 deg, unbounded"
         ax.set_title(title, fontsize=9)
         ax.tick_params(labelsize=7)
-    fig.suptitle("frame outlines on the reference plane (reference pixels); filled = reference frame",
-                 fontsize=8, color=ps.TEXT2)
+    fig.suptitle("frame outlines on the reference plane (reference pixels); filled = reference frame; "
+                 "unlabelled frames are too small to label at this scale", fontsize=8, color=ps.TEXT2)
     w.save_figure(fig, "e8_outlines")

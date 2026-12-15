@@ -1,0 +1,85 @@
+{
+  "common_src_frames": [
+    0,
+    60,
+    120,
+    180,
+    240,
+    300,
+    360,
+    420
+  ],
+  "reference_src": 180,
+  "last_src": 420,
+  "checkpoints_e7": "data\\checkpoints_e7.json",
+  "checkpoint_fit_residual_px": {
+    "src180-src240": 0.6458517502047443,
+    "src240-src300": 0.363451321401439,
+    "src300-src360": 0.2847774348868749,
+    "src360-src420": 1.0314015569820916
+  },
+  "folders": {
+    "5": "data\\e7\\every5",
+    "15": "data\\e7\\every15",
+    "30": "data\\e7\\every30",
+    "60": "data\\e7\\every60"
+  },
+  "table": [
+    {
+      "interval": 5,
+      "n_frames": 92,
+      "n_pairs": 91,
+      "failed": "",
+      "inliers_mean": 911.3516483516484,
+      "inliers_median": 912.0,
+      "inliers_min": 713,
+      "inlier_ratio_mean": 0.9492247667985731,
+      "hops_ref_to_last": 48,
+      "hops_last_segment": 12,
+      "last_segment_error_px": 1.6571086018118144,
+      "drift_last_px": 9.042396559908212
+    },
+    {
+      "interval": 15,
+      "n_frames": 31,
+      "n_pairs": 30,
+      "failed": "",
+      "inliers_mean": 843.7333333333333,
+      "inliers_median": 837.0,
+      "inliers_min": 667,
+      "inlier_ratio_mean": 0.9386816289820963,
+      "hops_ref_to_last": 16,
+      "hops_last_segment": 4,
+      "last_segment_error_px": 1.4532120404352047,
+      "drift_last_px": 5.7998203122435354
+    },
+    {
+      "interval": 30,
+      "n_frames": 16,
+      "n_pairs": 15,
+      "failed": "",
+      "inliers_mean": 769.3333333333334,
+      "inliers_median": 764.0,
+      "inliers_min": 620,
+      "inlier_ratio_mean": 0.9265563309210751,
+      "hops_ref_to_last": 8,
+      "hops_last_segment": 2,
+      "last_segment_error_px": 1.3706339684914337,
+      "drift_last_px": 5.161634599212673
+    },
+    {
+      "interval": 60,
+      "n_frames": 8,
+      "n_pairs": 7,
+      "failed": "",
+      "inliers_mean": 614.8571428571429,
+      "inliers_median": 590.0,
+      "inliers_min": 497,
+      "inlier_ratio_mean": 0.878826497980627,
+      "hops_ref_to_last": 4,
+      "hops_last_segment": 1,
+      "last_segment_error_px": 1.327259706636711,
+      "drift_last_px": 6.065709119994181
+    }
+  ]
+}

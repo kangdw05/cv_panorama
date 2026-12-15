@@ -1,0 +1,89 @@
+{
+  "canvas": [
+    4914,
+    1925
+  ],
+  "reference": 2,
+  "pairs": [
+    {
+      "pair": "0-1",
+      "n_matches": 417,
+      "n_inliers": 363,
+      "inlier_ratio": 0.8705035971223022
+    },
+    {
+      "pair": "1-2",
+      "n_matches": 587,
+      "n_inliers": 520,
+      "inlier_ratio": 0.8858603066439523
+    },
+    {
+      "pair": "2-3",
+      "n_matches": 702,
+      "n_inliers": 534,
+      "inlier_ratio": 0.7606837606837606
+    },
+    {
+      "pair": "3-4",
+      "n_matches": 694,
+      "n_inliers": 601,
+      "inlier_ratio": 0.8659942363112392
+    },
+    {
+      "pair": "4-5",
+      "n_matches": 851,
+      "n_inliers": 685,
+      "inlier_ratio": 0.8049353701527615
+    }
+  ],
+  "table": [
+    {
+      "method": "inverse",
+      "interp": "bilinear",
+      "holes_total": 0,
+      "hole_fraction_mean": 0.0,
+      "hole_fraction_max": 0.0,
+      "panorama_holes": 0,
+      "panorama_hole_fraction": 0.0,
+      "seconds_total": 5.637145499931648
+    },
+    {
+      "method": "inverse",
+      "interp": "nearest",
+      "holes_total": 0,
+      "hole_fraction_mean": 0.0,
+      "hole_fraction_max": 0.0,
+      "panorama_holes": 0,
+      "panorama_hole_fraction": 0.0,
+      "seconds_total": 1.8218753999099135
+    },
+    {
+      "method": "forward",
+      "interp": "bilinear",
+      "holes_total": 1874075,
+      "hole_fraction_mean": 0.09619192733235116,
+      "hole_fraction_max": 0.4369051237964421,
+      "panorama_holes": 1496646,
+      "panorama_hole_fraction": 0.2790384190869389,
+      "seconds_total": 8.37795910006389
+    },
+    {
+      "method": "forward",
+      "interp": "nearest",
+      "holes_total": 4946044,
+      "hole_fraction_mean": 0.35477567016226974,
+      "hole_fraction_max": 0.7664466365251107,
+      "panorama_holes": 3027322,
+      "panorama_hole_fraction": 0.564421476385939,
+      "seconds_total": 5.125911100069061
+    }
+  ],
+  "area_stretch": [
+    1.736904084281274,
+    1.1258676288512457,
+    1.0,
+    1.1756434645610832,
+    1.9573022590686642,
+    4.047738722212581
+  ]
+}

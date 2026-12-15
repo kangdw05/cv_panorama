@@ -1,0 +1,37 @@
+{
+  "experiment": "panorama",
+  "run_at": "2026-12-15T20:11:00",
+  "command": "main.py --panorama",
+  "config": {
+    "set1": "data/set1_frames",
+    "set2": "data/set2_frames",
+    "video1": "data/set1-4.MOV",
+    "checkpoints": "data/checkpoints_set1.json",
+    "seed": 0,
+    "sift": "final",
+    "ratio": 0.75,
+    "tau": 3.0,
+    "iters": 1000,
+    "runs": 10,
+    "tau_eval": 3.0,
+    "reference": "middle",
+    "canvas_cap_mp": 25.0,
+    "cross_check": false,
+    "test_frame": null,
+    "tol": 2.0,
+    "tol_adjacent": 3.0,
+    "e1b_order": null,
+    "e7_dir": null,
+    "checkpoints_e7": null,
+    "band": 50.0,
+    "sets": [
+      1,
+      2
+    ]
+  },
+  "versions": {
+    "python": "3.13.3",
+    "numpy": "2.2.6",
+    "opencv": "5.1.0"
+  }
+}

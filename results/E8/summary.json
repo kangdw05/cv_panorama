@@ -1,0 +1,33 @@
+{
+  "table": [
+    {
+      "reference": "first",
+      "ref_index": 0,
+      "canvas_full_w": Infinity,
+      "canvas_full_h": Infinity,
+      "canvas_full_mp": Infinity,
+      "canvas_rendered_w": 6228,
+      "canvas_rendered_h": 4014,
+      "capped": true,
+      "stretch_first_frame": 1.0,
+      "stretch_last_frame": Infinity,
+      "stretch_max": Infinity,
+      "n_diverged": 1
+    },
+    {
+      "reference": "middle",
+      "ref_index": 2,
+      "canvas_full_w": 4912.522450197924,
+      "canvas_full_h": 1922.7852033280556,
+      "canvas_full_mp": 9.445725478257453,
+      "canvas_rendered_w": 4914,
+      "canvas_rendered_h": 1925,
+      "capped": false,
+      "stretch_first_frame": 1.736904084281274,
+      "stretch_last_frame": 4.047738722212581,
+      "stretch_max": 4.047738722212581,
+      "n_diverged": 0
+    }
+  ],
+  "cap_mp": 25.0
+}
